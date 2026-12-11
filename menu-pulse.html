@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu Pulse</title>
+<meta name="claude:search" content="A learning experiment that simulates a Pol.is-style listening tool for testing a restaurant's seasonal menu with regular guests before launch. Visitors scrub a seven-day timeline of simulated votes, switch between an opinion map and a guest-statement network, vote themselves, and read a chef's brief. Deep monsoon-green board with turmeric, chilli and sky-blue opinion groups. Also known as a wiki survey, opinion clustering or deliberation map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="menu-pulse.css">
+</head><body>
+
+<header class="band hero"><div class="wrap">
+<p class="kick">Menu Pulse · a learning experiment by Lohith Krishna, IIM Kozhikode</p>
+<h1>What could a restaurant learn from how Taiwan used Pol.is?</h1>
+<p class="sub">I read Moats &amp; Tseng (2024) on how Taiwan used Pol.is to debate Uber, and wanted to understand it by building it. This experiment imagines regulars of a regional Indian restaurant voting on a seasonal menu for a week, with the paper's blind spots designed around. The chef still decides.</p>
+<span class="sim">All guests, votes and comments on this page are simulated · not affiliated with any restaurant</span>
+<div class="board">
+ <div>
+  <div class="bar">
+   <div class="seg" role="group" aria-label="Lens"><button id="l-map" aria-pressed="true">Opinion map · Pol.is lens</button><button id="l-net" aria-pressed="false">Vote network · the paper's lens</button></div>
+   <div class="seg" role="group" aria-label="Grouping"><button id="k2" aria-pressed="true">Best-fit groups</button><button id="k3" aria-pressed="false">At least 3 groups</button></div>
+  </div>
+  <div class="fig"><svg id="fig" role="img" aria-label="Map of simulated guests grouped by how they voted"></svg></div>
+  <p class="status" id="status"></p>
+  <div class="slide"><label for="day" class="note" style="color:#cfe2d8">Day</label><input id="day" type="range" min="1" max="7" value="7" step="1"></div>
+  <div class="days" id="days"></div>
+  <p class="cap" id="cap"></p>
+ </div>
+ <div class="groups" id="groups"></div>
+</div>
+</div></header>
+
+
+<section class="band"><div class="wrap">
+<h2>How it could run: one week, on channels a restaurant already has</h2>
+<p class="lede">Most restaurants already reach regulars on WhatsApp or through a CRM, so nothing new needs installing. It's meant as a small pilot: run it once, measure it, decide what comes next.</p>
+<div class="steps">
+ <div><h3>1 · Draft</h3><p>The chef's team writes about 15 seed statements, including identity ones like “I'm vegetarian” and “I mostly come for the bar”, just as vTaiwan's moderator seeded “I am a taxi driver”.</p></div>
+ <div><h3>2 · Vote</h3><p>Regulars get a link on WhatsApp for 7 days. They tap agree, disagree or pass on statements in a semi-random order, and can add one opinion of their own. There are no replies.</p></div>
+ <div><h3>3 · Read</h3><p>PCA places guests on a map by how they voted, and K-means draws opinion groups. The numbers point the chef to which guest comments to read in full.</p></div>
+ <div><h3>4 · Decide</h3><p>The chef keeps the concept call. Menu Pulse only shows what all groups agree on, where they split, and what guests said in their own words.</p></div>
+</div>
+<div class="prompt">
+ <div><p class="note" style="margin:0 0 6px">The question guests see</p><q>What would make the monsoon menu worth coming back for?</q></div>
+ <p style="margin:0;color:var(--mut)">It's open on purpose. vTaiwan asked whether UberX should “abide by the same laws as taxi companies”, a yes-or-no question that the paper says made two opposing camps likely from the start (p.&nbsp;983). An open prompt leaves room for answers that aren't for or against.</p>
+</div>
+</div></section>
+
+
+<section class="band alt"><div class="wrap">
+<h2 id="tbl-h">What guests said, group by group</h2>
+<p class="lede">Agree rate within each opinion group, for the day and grouping chosen above. A plain average would hide a split: one group can love a statement that another rejects. Following the paper (pp.&nbsp;993–994), “important to me” is counted separately from “I agree”.</p>
+<div class="chips" id="chips"></div>
+<div class="scroll"><table class="stack" id="tbl"></table></div>
+<p class="note" id="tbl-n"></p>
+</div></section>
+
+
+<section class="band"><div class="wrap">
+<h2>Where would you sit?</h2>
+<p class="lede">Vote on six statements. Your votes go through the same day-7 projection, a star marks you on the opinion map above, and you're placed in the nearest group.</p>
+<div class="try"><div id="qs"></div><div class="res" id="res"></div></div>
+</div></section>
+
+
+<section class="band alt"><div class="wrap">
+<h2>The chef's brief after day 7</h2>
+<p class="lede" id="brief-l">Generated from the simulated results with the grouping chosen above. It's a reading list for the chef, not a verdict.</p>
+<div class="brief" id="brief"></div>
+</div></section>
+
+
+<section class="band"><div class="wrap hide">
+<div><p class="stat" id="br-n"></p><p id="br-t" style="margin:8px 0 0"></p></div>
+<div><h2>What the groups hide</h2>
+<p>By the end of vTaiwan's Uber exercise, the algorithm had sorted 1,737 participants into two groups, read as “pro-Uber” and “anti-Uber”. Drawing the same votes as a network of people and comments, the authors found the boundary was “amorphous and fuzzy” (p.&nbsp;990). Many in the “anti-Uber” group liked Uber as customers; they opposed legalising it <em>in its present form</em>. And “pro-Uber” voters still wanted insurance and local rules.</p>
+<p>The paper also points to a paradox: distinct groups are needed to find consensus, but showing guests distinct groups may harden them (p.&nbsp;993). So Menu Pulse treats group labels as provisional and shows the chef who sits between groups.</p></div>
+</div></section>
+
+
+<section class="band alt"><div class="wrap">
+<h2>Designed around what went wrong in Taiwan</h2>
+<p class="lede">Every row is a finding from Moats &amp; Tseng (2024), and how this tool responds to it.</p>
+<div class="scroll"><table class="stack dz">
+<thead><tr><th>What the paper found on vTaiwan</th><th>What Menu Pulse does</th></tr></thead><tbody>
+<tr><td>The prompt was a yes-or-no question, which made two camps likely<small>p. 983</small></td><td>An open question about what would bring guests back</td></tr>
+<tr><td>Groups went from four on day 1 to two by day 3 and stayed binary<small>pp. 983–989</small></td><td>A switch that never goes below three groups, as the authors suggest; labels stay provisional</td></tr>
+<tr><td>Only votes were analysed; the comments themselves were set aside<small>p. 994</small></td><td>The map points the chef to which comments to read; reframing comments are tagged and kept</td></tr>
+<tr><td>A vote could mean “I agree” or “this matters to me”<small>pp. 993–994</small></td><td>A separate “important to me” tap, the feature Pol.is's own authors proposed</td></tr>
+<tr><td>Moderators reworded and deleted comments, a “consequential choice”<small>pp. 985, 992–993</small></td><td>Every edit goes in a moderation log the chef can see (example below)</td></tr>
+<tr><td>Some comments tried to close the debate (“citizens do not have to express their opinions”)<small>“anti-political”, p. 985</small></td><td>Flagged for the chef, not deleted</td></tr>
+<tr><td>Comments arrived in waves answering each other, despite the no-reply rule<small>p. 993</small></td><td>A day-by-day replay (the slider above) instead of only the end result</td></tr>
+<tr><td>The authors suggest sorting publics by shared stakes, not just opinions<small>p. 995</small></td><td>Identity seeds (vegetarian, monthly regular, comes for the bar) so stakes stay visible</td></tr>
+</tbody></table></div>
+<div class="log"><h3>Sample moderation log (simulated)</h3><ul>
+<li>Day 3 · Guest wrote “prices went up, portions got smaller and service was slow”. Split into one opinion on price; portions and service sent to the chef to read.</li>
+<li>Day 3 · “The menu doesn't need guests' opinions; the chef knows best” kept visible and flagged as anti-political.</li>
+<li>Day 4 · Two near-identical no-onion-garlic requests merged into one statement; both originals kept in the log.</li>
+</ul></div>
+</div></section>
+
+
+<footer class="band"><div class="wrap">
+<p><strong style="color:var(--on)">Sources.</strong> Moats, D. &amp; Tseng, Y.-S. (2024). Sorting a public? Using quali-quantitative methods to interrogate the role of algorithms in digital democracy platforms. <em>Information, Communication &amp; Society</em>, 27(5), 973–1007. <a href="https://doi.org/10.1080/1369118X.2023.2230286">doi.org/10.1080/1369118X.2023.2230286</a></p>
+<p>Small, C. et al. (2021). Polis: Scaling deliberation by mapping high dimensional opinion spaces. <em>Recerca</em>, 26(2). <a href="https://doi.org/10.6035/recerca.5516">doi.org/10.6035/recerca.5516</a></p>
+<p><strong style="color:var(--on)">How this demo computes.</strong> 120 simulated guests, 18 statements, 7 days, generated in your browser. Votes are centred and projected with PCA, scaled up for guests who saw fewer statements (the “sparsity-aware” correction named in Small et al.), then grouped with K-means. Best-fit picks 2 to 4 groups by silhouette score; the paper's fix starts at 3. The network lens draws positive votes only, laid out by a force-directed algorithm in the spirit of the paper's ForceAtlas2 graphs. Consensus here means at least 60% agreement in every group; divisive means a gap of 40 points or more. “Between groups” counts guests who gave a quarter or more of their agree votes to statements their own group mostly rejects.</p>
+<p>Made by Lohith Krishna, BMS, IIM Kozhikode · <a href="https://www.linkedin.com/in/m-lohith-krishna-8869452b4/">LinkedIn</a> · <a href="https://m-lohithkrishna18.github.io">Portfolio</a></p>
+</div></footer>
+<script src="menu-pulse.js"></script>
+</body></html>
